@@ -6,7 +6,13 @@ export type ProviderId =
   | "hcnsec"
   | "exa"
   | "agentphone"
-  | "retell";
+  | "retell"
+  | "devin"
+  | "mobilerun"
+  | "idleacres"
+  | "airc20"
+  | "dial"
+  | "webfetch";
 
 export type ChatRole = "user" | "assistant" | "system";
 

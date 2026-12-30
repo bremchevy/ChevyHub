@@ -3,6 +3,9 @@ import { pingExa } from "./exa";
 import { pingGemini } from "./gemini";
 import { fetchWithTimeout, readErrorBody, sanitizeProviderError } from "./http";
 import { pingOpenAi } from "./openai";
+import { pingDevin } from "./devin";
+import { pingDial } from "./dial";
+import { pingAirc20, pingIdleAcres, pingMobilerun } from "./mcp-providers";
 import type { ProviderStatus } from "./types";
 import { envValue } from "./catalog";
 
@@ -56,6 +59,14 @@ export async function pingProviders(): Promise<ProviderStatus[]> {
         else if (status.id === "exa") await pingExa();
         else if (status.id === "agentphone") await pingAgentPhone();
         else if (status.id === "retell") await pingRetell();
+        else if (status.id === "devin") await pingDevin();
+        else if (status.id === "mobilerun") await pingMobilerun();
+        else if (status.id === "idleacres") await pingIdleAcres();
+        else if (status.id === "airc20") await pingAirc20();
+        else if (status.id === "dial") await pingDial();
+        else if (status.id === "webfetch") {
+          // No key and no upstream to ping; route is SSRF-guarded.
+        }
         else if (
           status.id === "adaption" ||
           status.id === "inferway" ||

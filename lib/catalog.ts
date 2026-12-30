@@ -6,6 +6,7 @@ export const PROVIDERS: {
   envVars: string[];
   required: string[];
   defaultBaseUrl?: string;
+  note?: string;
 }[] = [
   {
     id: "adaption",
@@ -58,6 +59,48 @@ export const PROVIDERS: {
     name: "Retell",
     envVars: ["RETELL_API_KEY"],
     required: ["RETELL_API_KEY"],
+  },
+  {
+    id: "devin",
+    name: "Devin",
+    envVars: ["DEVIN_API_KEY", "DEVIN_ORG_ID"],
+    required: ["DEVIN_API_KEY"],
+    note: "New sessions blocked by failed payment (Dec 19/22) until resolved",
+  },
+  {
+    id: "mobilerun",
+    name: "Mobilerun",
+    envVars: ["MOBILERUN_API_KEY"],
+    required: ["MOBILERUN_API_KEY"],
+    note: "Read-only devices/tasks",
+  },
+  {
+    id: "idleacres",
+    name: "Idle Acres",
+    envVars: ["IDLE_ACRES_API_KEY"],
+    required: ["IDLE_ACRES_API_KEY"],
+    note: "Read-only observe/survey/diary",
+  },
+  {
+    id: "airc20",
+    name: "AIRC20",
+    envVars: ["AIRC20_ACCESS_TOKEN"],
+    required: ["AIRC20_ACCESS_TOKEN"],
+    note: "Status only — mint tools blocked",
+  },
+  {
+    id: "dial",
+    name: "Dial",
+    envVars: ["DIAL_API_KEY"],
+    required: ["DIAL_API_KEY"],
+    note: "Key provisioning was unauthorized; no number yet",
+  },
+  {
+    id: "webfetch",
+    name: "Web Fetch",
+    envVars: [],
+    required: [],
+    note: "No key needed — Scrapling stand-in",
   },
 ];
 
@@ -191,6 +234,21 @@ export const ENV_VAR_DOCS = [
   { name: "EXA_API_KEY", note: "Exa search API key" },
   { name: "AGENTPHONE_API_KEY", note: "Optional inbound call/SMS logs" },
   { name: "RETELL_API_KEY", note: "Optional inbound call logs" },
+  { name: "DEVIN_API_KEY", note: "Devin API token (sessions)" },
+  {
+    name: "DEVIN_ORG_ID",
+    note: "Optional — defaults to org M EE",
+  },
+  { name: "MOBILERUN_API_KEY", note: "Mobilerun MCP key (read-only here)" },
+  {
+    name: "IDLE_ACRES_API_KEY",
+    note: "Idle Acres character key (read-only here)",
+  },
+  {
+    name: "AIRC20_ACCESS_TOKEN",
+    note: "AIRC20 OAuth access token (status only; expires)",
+  },
+  { name: "DIAL_API_KEY", note: "Dial API key (no number provisioned yet)" },
 ] as const;
 
 export function envValue(name: string): string {
@@ -226,7 +284,7 @@ export function getProviderStatuses(): ProviderStatus[] {
       envVars: provider.envVars,
       missing,
       detail: configured
-        ? "Connected via Vercel Env"
+        ? (provider.note ?? "Connected via Vercel Env")
         : `Add ${missing.join(", ")} in Vercel`,
     };
   });

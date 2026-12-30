@@ -90,6 +90,26 @@ export function requireUnlocked(request: Request): Response | null {
   return isUnlocked(request) ? null : unauthorizedResponse();
 }
 
+/**
+ * Fail-closed gate for routes that spend money or act (create Devin
+ * sessions, send follow-ups, fetch arbitrary URLs). Unlike read-only
+ * routes, these refuse to run at all when APP_PIN is not configured,
+ * so a public deployment URL can never become an open wallet.
+ */
+export function requirePinForAction(request: Request): Response | null {
+  if (!getConfiguredPin()) {
+    return Response.json(
+      {
+        error:
+          "Set APP_PIN in Vercel before using actions that spend money or act",
+        code: "PIN_NOT_CONFIGURED",
+      },
+      { status: 503 },
+    );
+  }
+  return requireUnlocked(request);
+}
+
 export function sessionCookieOptions(unlocked: boolean) {
   return {
     httpOnly: true,

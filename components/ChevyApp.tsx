@@ -21,6 +21,7 @@ import {
   type StoredMessage,
 } from "@/lib/client";
 import type { ImageAttachment, ProviderId, ProviderStatus } from "@/lib/types";
+import { DevinPanel, ReadOnlyPanel, WebFetchPanel } from "./HubPanels";
 import { Markdown } from "./Markdown";
 import { PinLock } from "./PinLock";
 
@@ -1158,6 +1159,41 @@ function HubView({
       >
         {pinging ? "Pinging…" : "Ping live endpoints"}
       </button>
+
+      <DevinPanel onAuthFail={onAuthFail} />
+      <ReadOnlyPanel
+        title="Mobilerun"
+        note="Read-only devices and task status. No device control here."
+        actions={[{ label: "List devices", url: "/api/mobilerun" }]}
+        onAuthFail={onAuthFail}
+      />
+      <ReadOnlyPanel
+        title="Idle Acres"
+        note="Read-only character state. Playing actions stay out of the Hub."
+        actions={[
+          { label: "Observe", url: "/api/idle-acres?tool=observe" },
+          { label: "Diary", url: "/api/idle-acres?tool=diary" },
+          { label: "Plan status", url: "/api/idle-acres?tool=plan_status" },
+          {
+            label: "Survey quests",
+            url: "/api/idle-acres?tool=survey&topic=quests",
+          },
+        ]}
+        onAuthFail={onAuthFail}
+      />
+      <ReadOnlyPanel
+        title="AIRC20"
+        note="Status only. Mint tools are blocked."
+        actions={[{ label: "Check status", url: "/api/airc20" }]}
+        onAuthFail={onAuthFail}
+      />
+      <ReadOnlyPanel
+        title="Dial"
+        note="Account, numbers, usage and messages. Key provisioning was unauthorized and no number exists yet, so this may fail until the key is re-saved."
+        actions={[{ label: "Check Dial", url: "/api/dial" }]}
+        onAuthFail={onAuthFail}
+      />
+      <WebFetchPanel onAuthFail={onAuthFail} />
 
       <h2 style={{ fontSize: 16, margin: "18px 0 8px" }}>Custom model IDs</h2>
       <div style={{ display: "grid", gap: 8 }}>
